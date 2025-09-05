@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .chart-card {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .chart-card img {
+            max-width: 100%;
+            height: auto;
+        }
+        .text-card {
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #e3f2fd;
+            border: 1px solid #bbdefb;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Productivity Dashboard</h1>
+        <hr>
+        <div class="dashboard-container">
+            {% if img_status %}
+            <div class="chart-card">
+                <h2>Task Status Breakdown</h2>
+                <img src="data:image/png;base64,{{ img_status }}" alt="Task Status Breakdown Chart">
+            </div>
+            {% endif %}
+
+            {% if img_priority %}
+            <div class="chart-card">
+                <h2>Task Priority Breakdown</h2>
+                <img src="data:image/png;base64,{{ img_priority }}" alt="Task Priority Chart">
+            </div>
+            {% endif %}
+        </div>
+        <hr>
+        <p style="text-align: center;"><a href="{{ url_for('index') }}">Back to To-Do List</a></p>
+    </div>
+</body>
+</html>
